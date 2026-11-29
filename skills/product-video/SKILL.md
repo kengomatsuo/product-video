@@ -27,7 +27,7 @@ Each go-back line applies the moment its check fails.
 2 Study: a note per item, copy tiered, films' cut times measured
       Go back to 1 if a note cannot say what to take; the item was the wrong one.
 3 Plan: storyboard.md with brief, directions, music, beat table in bars
-      The storyboard shows as many directions as the designer has; each says what it takes from a reference and what is its own.
+      The designer draws as many directions as it has and picks one; the storyboard builds that one in full and names the others only as what was considered, each with what it takes from a reference and what is its own. The owner is never asked to choose a direction, because the director is the expert he hired.
       A film asked for as motion graphics takes its look and motion from the references' own language (camera, depth, morphs, type, colour world), never from the product's last film: a storyboard drawn in the last film's look gets built in it, and flat screens cropped on a ground read to the owner as cropped recordings even when every pixel is drawn.
       The film shows how the product is really turned on (its real control, recorded), or it is a false advert.
       A film for YouTube ends on a still end card of 5 s or more for end-screen elements.

@@ -11,6 +11,12 @@ band below 90 Hz against its full-band level), since a heavy kick and bass can c
 phone speaker. The user listens on a phone and picks by ear, so always send a sample reel
 with a spoken number before each track, and never pick the music alone.
 
+The pool is ranked against the reference films' own tracks, never against the storyboard's words: each candidate
+carries its closeness to the references (CLAP audio embeddings, both sides cut from their lifts), its voice share
+(AST's Singing, Speech and Rapping labels; CLAP's text test for a singer does not work) and the dynamics measure below,
+and the reel takes the closest. The owner's films carry a sung or spoken voice, as the reference films and the Cutling
+2.0 film do, so a brief that asks for an instrumental or "no lead vocal" never filters the pool to tracks without one.
+
 No lyric is written for a product. Of fifteen Apple and Samsung product and system films heard in 2026-11, seven
 are a narrator over a released song or a bed, five have no words, and the three whose sung words carry the film use
 a released artist's song about something else (learning jazz in Apple's AirPods film) or a hook of a few words
