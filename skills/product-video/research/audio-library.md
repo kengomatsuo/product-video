@@ -4,8 +4,7 @@
 
 1. Craft: what the primary sources actually say
 2. Licences: what each free library permits (read 2026-11-21)
-3. Sound effects
-4. Recommendation
+3. Recommendation
 
 Audio for a 25 s App Store preview and promo of an iOS app. Nothing below is downloaded;
 all page loads were verified live.
@@ -44,16 +43,11 @@ Confirmed on the platforms' own pages:
 Read in full at `<refs>/skills/AbubakrChan-product-launch-motion--root/references/07-sound-and-master.md`.
 Key rules, verbatim numbers:
 
-- **Three layers**: narration (loudest, N/A when the promo has no VO), **music bed at
-  ~0.1 of full scale** ("if you notice it, it is too loud"), **SFX individually placed and
-  measured**.
 - **Volume-arithmetic law**: a cue's gain cannot rescue a quiet source file — summing a −38 dB
   asset into a −17 dB bed changes the total by ~0.01 dB. Level the *asset* (trim to the first
   transient, gain, limit), don't just crank the cue volume.
 - **Cut from the first transient, not from zero** — trimming field-recorded SFX from `-ss 0`
   bakes in room-tone silence and the cue lands late.
-- **Sub-bass + silence on the hero beat**: one low hit (1.7–1.8s, gain 0.2–0.22) under the logo
-  reveal/CTA, preceded by ~0.3s of near-silence. Never on a regular product beat.
 - **Mastering is two ffmpeg passes** because `loudnorm` must measure before it can correct:
   ```bash
   # pass 1 — measure
@@ -74,44 +68,12 @@ Key rules, verbatim numbers:
   blanket commercial licence — "a launch film that has to be pulled because a bed was licensed
   for personal use only is an expensive way to learn this."
 
-### Remotion `@remotion/media` `<Audio>` — volume curves and ducking
-
-Fetched from `remotion.dev/docs/media/audio` and `remotion.dev/docs/audio/volume` (primary
-docs):
-
-- `<Audio src волume={...}>` — `volume` accepts either a static 0–1 number or **a function of
-  frame** for a per-frame curve: `volume={(f) => interpolate(f, [0, fps], [0, 1], {extrapolateLeft: 'clamp'})}`.
-  `f` restarts at 0 when that `<Audio>` mounts (not `useCurrentFrame()`), which matters when the
-  music bed and a cue start at different points on the timeline.
-- Passing a function (rather than reading `useCurrentFrame()` inside the component) lets
-  Remotion draw the volume curve in Studio and is more performant — this is the documented way
-  to do fades and ducking (duck the bed under a cue by dipping the interpolated value for that
-  cue's window, then returning to the bed floor).
-  Other relevant props: `trimBefore/trimAfter` (frame-based trim), `playbackRate`, `loop`,
-  `muted`. Default output is capped at volume 1 in Remotion Studio (browser can't amplify);
-  `useWebAudioApi: true` (+ `crossOrigin="anonymous"` + CORS-enabled source) removes that cap for
-  rendering.
-- Practical mapping: music bed volume curve stays near the skill's ~0.1 floor, dips
-  further (duck) under any transition whoosh/riser, and the two SFX layers (taps/clicks vs.
-  whoosh/riser/hit) get separate `<Audio>` tracks so their gains can be tuned independently
-  without touching the bed.
-
 ### BPM choice for a tech promo
 
 Tempo-by-genre references (Chosic, Ableton's own Learning Music tempo guide, and DJ/tempo
 references) converge on: pop sits ~118–128 BPM, house/dance-pop ~120–130, **tech house has one
 of the tightest bands at 124–132**, and general "upbeat corporate" mid-tempo material sits
-100–120 BPM (walking-pace energy without being exhausting). **100–124 BPM is the sweet spot for
-a clean, minimal, non-cheesy tech product cut** — high enough to read as "upbeat," low enough to
-stay out of club/EDM territory that would clash with a calm UI demo.
-
-### Cutting on beats / structure for a 25s cut
-
-Cross-referencing `07-sound-and-master.md`'s cue-table method with the tempo above: build a
-frame-relative cue table keyed to the *word or beat it punctuates* (not raw seconds, since a
-re-cut moves seconds but not beats), one cue per visible event (not one per element — six cards
-landing get one staggered pop, not six), nothing repeating more than twice in 25s, and a
-deliberate ~0.3s near-silence before the final riser + hit on the logo reveal.
+100–120 BPM (walking-pace energy without being exhausting).
 
 ## 2. Licences: what each free library permits (read 2026-11-21)
 
@@ -166,36 +128,7 @@ These are added inside the platform when posting, or downloaded for that platfor
 
 **Order of choice:** Mixkit first, since its licence names ads and social posts, asks for no credit and forbids registration; Unminus second on the same grounds; a Japanese post may take OpenTracks or 魔王魂; HoliznaCC0 adds CC0 hip-hop beats. A CC BY track is for a post whose caption has room for the credit and never for a store preview. TikTok's and Meta's libraries are for a platform's own version of a film. Offer a Mixkit track only when a listing page shows it: files answer at `assets.mixkit.co/music/<id>/<id>.mp3` that no listing page names, and such a file may not be on offer. Mixkit answers HTTP 429 after about 200 listing pages in a few minutes: space them a second apart.
 
-## 3. Sound effects
-
-This list of stock effects predates `scripts/sfx/`. Effects are now found and judged by description
-(`references/audio.md` section 3): the recorded sound of the thing on screen, since a stock whoosh, pop or
-impact from a list like this one reads as stock. The licences recorded here still hold.
-
-
-| # | Title | Provider | Page / file | Duration | Licence | Use |
-|---|---|---|---|---|---|---|
-| 1 | Select click | Mixkit | [assets.mixkit.co/active_storage/sfx/1109/1109-preview.mp3](https://assets.mixkit.co/active_storage/sfx/1109/1109-preview.mp3) ([category page](https://mixkit.co/free-sound-effects/click/)) | short | Mixkit SFX Free License | soft UI tap |
-| 2 | Modern technology select | Mixkit | [assets.mixkit.co/active_storage/sfx/3124/3124-preview.mp3](https://assets.mixkit.co/active_storage/sfx/3124/3124-preview.mp3) | short | Mixkit SFX Free License | soft UI tap (alt) |
-| 3 | Soft UI Pop – light, minimal click — humordome | Pixabay | [pixabay.com/sound-effects/technology-soft-ui-pop-light-minimal-click-451232](https://pixabay.com/sound-effects/technology-soft-ui-pop-light-minimal-click-451232/) | short | Pixabay Content License | soft UI tap (alt) |
-| 4 | Single key type | Mixkit | [assets.mixkit.co/active_storage/sfx/2533/2533-preview.mp3](https://assets.mixkit.co/active_storage/sfx/2533/2533-preview.mp3) ([category page](https://mixkit.co/free-sound-effects/keyboard/)) | short | Mixkit SFX Free License | keyboard key click |
-| 5 | Keyboard typing | Mixkit | [assets.mixkit.co/active_storage/sfx/1386/1386-preview.mp3](https://assets.mixkit.co/active_storage/sfx/1386/1386-preview.mp3) | short | Mixkit SFX Free License | keyboard typing bed |
-| 6 | click.mp3 — willy_ineedthatapp_com (CC0) | Freesound | [freesound.org/people/willy_ineedthatapp_com/sounds/167326](https://freesound.org/people/willy_ineedthatapp_com/sounds/167326/) | 0.11s | **CC0** (account needed to download) | keyboard key click (alt, ultra-short) |
-| 7 | Fast whoosh transition | Mixkit | [assets.mixkit.co/active_storage/sfx/1490/1490-preview.mp3](https://assets.mixkit.co/active_storage/sfx/1490/1490-preview.mp3) ([category page](https://mixkit.co/free-sound-effects/whoosh/)) | short | Mixkit SFX Free License | swipe/whoosh transition |
-| 8 | Arrow whoosh | Mixkit | [assets.mixkit.co/active_storage/sfx/1491/1491-preview.mp3](https://assets.mixkit.co/active_storage/sfx/1491/1491-preview.mp3) | short | Mixkit SFX Free License | swipe/whoosh (alt) |
-| 9 | Fast swipe zoom | Mixkit | [assets.mixkit.co/active_storage/sfx/2627/2627-preview.mp3](https://assets.mixkit.co/active_storage/sfx/2627/2627-preview.mp3) ([category page](https://mixkit.co/free-sound-effects/swipe/)) | short | Mixkit SFX Free License | swipe (card/paste motion) |
-| 10 | Short Woosh 03.wav — ironcross32 (CC0) | Freesound | [freesound.org/people/ironcross32/sounds/582896](https://freesound.org/people/ironcross32/sounds/582896/) | 0.85s | **CC0** (account needed to download) | swipe/whoosh (alt, descending — good for a screen exit) |
-| 11 | Bubble pop up alert notification | Mixkit | [assets.mixkit.co/active_storage/sfx/2357/2357-preview.mp3](https://assets.mixkit.co/active_storage/sfx/2357/2357-preview.mp3) ([category page](https://mixkit.co/free-sound-effects/pop/)) | short | Mixkit SFX Free License | pop (snippet saved / pasted) |
-| 12 | Tech choir cinematic riser | Mixkit | [assets.mixkit.co/active_storage/sfx/794/794-preview.mp3](https://assets.mixkit.co/active_storage/sfx/794/794-preview.mp3) ([category page](https://mixkit.co/free-sound-effects/riser/)) | short (1–2s range) | Mixkit SFX Free License | subtle riser before logo |
-| 13 | Short space stutter intro riser | Mixkit | [assets.mixkit.co/active_storage/sfx/1144/1144-preview.mp3](https://assets.mixkit.co/active_storage/sfx/1144/1144-preview.mp3) | short | Mixkit SFX Free License | riser (alt) |
-| 14 | Movie impact intro presentation | Mixkit | [assets.mixkit.co/active_storage/sfx/2902/2902-preview.mp3](https://assets.mixkit.co/active_storage/sfx/2902/2902-preview.mp3) ([category page](https://mixkit.co/free-sound-effects/impact/)) | short | Mixkit SFX Free License | soft impact / final hit on logo |
-| 15 | Bell notification | Mixkit | [assets.mixkit.co/active_storage/sfx/933/933-preview.mp3](https://assets.mixkit.co/active_storage/sfx/933/933-preview.mp3) ([category page](https://mixkit.co/free-sound-effects/notification/)) | short | Mixkit SFX Free License | notification tick |
-
-Trim every SFX from its first transient (not from 0:00) before levelling, per the skill's rule —
-several of these (especially the CC0 Freesound ones and any "cinematic" Mixkit riser) likely
-have lead-in room tone or fade.
-
-## 4. Recommendation
+## 3. Recommendation
 
 - **Music**: measure each candidate's build, lift and bass share (lift: the RMS level of the two film beats after it
   against the two before; bass share: the band under 90 Hz against the whole), and the user picks by ear from the reel;
@@ -208,4 +141,4 @@ have lead-in room tone or fade.
 - **When the build sits 20 dB under the lift**, -14 LUFS integrated and the lift cannot both be had: on a 16 to 18 s
   film the limiter then holds the lift's peaks by 6 to 11 dB and the lift shrinks to 3 or 4 dB (measured on Mixkit 256
   and 190, 2026-11-22). Narrow the gap a little in the mix (the music scaled from its lift on), master to about -16
-  LUFS so the limiter works under about 5 dB, say so in the hand-over, and match the loudness of cuts the owner compares.
+  LUFS so the limiter works under about 5 dB, say so in the hand-over, and match the loudness of cuts the user compares.

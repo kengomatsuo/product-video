@@ -9,7 +9,7 @@
 5. UI motion duration tokens and research
 6. Camera move timing for 3D product shots
 7. Promo/App Store preview pacing advice
-- Spec for product-video
+- What the written sources add up to
 
 This is the written doctrine and the numbers practitioners publish — not measurements from real
 promo videos (that's `pacing.md`, built by measuring actual shot/caption durations).
@@ -132,12 +132,14 @@ transition.
 
 ---
 
-## Spec for product-video
+## What the written sources add up to
 
-Every number below cites the section/source it's drawn from. Where sources disagree, the range
-is shown and the picked value is explained.
+A film's own numbers are the Pacing table in `references/motion.md`, which the template
+implements and which was set later from measured films (`pacing.md`); where a row below
+differs, that table holds. Every number below cites the section/source it's drawn from.
+Where sources disagree, the range is shown and the picked value is explained.
 
-| Element | Recommended duration/hold/ease | Source(s) | Notes on disagreement |
+| Element | What the sources give | Source(s) | Notes on disagreement |
 |---|---|---|---|
 | **Word/line entry** (kinetic type reveal) | Reveal animation: **≤ 800 ms**. Then hold: **~0.3 s/word, 1 s floor**, or line ≈ (chars ÷ 12) + 0.5 s, rounded to nearest 0.25 s | §2 kinetic typography | — |
 | **Minimum hold after caption finishes entering** | **≥ 1.2–1.5 s** for a short (3–5 word) line before any exit begins | §3 BBC (0.3 s/word floor) + §3 "read twice" rule | BBC's per-word floor (~0.3–0.375 s/word) is more generous than Netflix's 20 cps ceiling (~0.5 s/word for common English word lengths at 20 cps); **picked BBC's slower floor** because a promo caption is read once, cold, with no rewind — Netflix's ceiling assumes a viewer who can pause |

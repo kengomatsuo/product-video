@@ -40,13 +40,13 @@ Total images delivered: **72** (target was 60+).
 ## Tooling worth reusing
 
 **kacperkapusciak/goldie** (MIT) — closest thing to a finished "our skill but better" reference:
-- `src/frame.ts` / `src/device.ts`: precisely measured bezel geometry (screen cutout x/y/w/h/corner-radius) for real device art (iPhone 17 Pro, Pixel 10 Pro emulator skin), plus screen-content clipping to the physical corner radius. Our Remotion skill has no equivalent — it would otherwise place raw screen captures inside a frame without correcting for the cutout's own radius vs. the phone's outer radius.
+- `src/frame.ts` / `src/device.ts`: precisely measured bezel geometry (screen cutout x/y/w/h/corner-radius) for real device art (iPhone 17 Pro, Pixel 10 Pro emulator skin), plus screen-content clipping to the physical corner radius.
 - `src/render.ts`: the actual compositor that stitches simulator/emulator captures into templated screenshot sets (`editorial`, `showcase`, `magazine`, `storyboard`, `dynamic`, plus atomic layouts like `duo`, `panorama`, `tilt`).
-- It drives a real iOS simulator / Android emulator via **argent** (flow replay) rather than working from static screenshots, then verifies the export against each store's own upload rules (`goldie doctor` / `all`). Our skill has no store-rule verification step and no automated flow-replay capture — screenshots have to be supplied, not captured live.
+- It drives a real iOS simulator / Android emulator via **argent** (flow replay) rather than working from static screenshots, then verifies the export against each store's own upload rules (`goldie doctor` / `all`). This skill's `capture.md` uses goldie and argent for replayable flows.
 
-**software-mansion/argent** (Apache-2.0) — an agentic simulator/emulator driver (record a flow once, replay it against a live device to (re)capture it), with a device-provider abstraction (`packages/device-providers`) that generalizes physical + virtual iOS/Android/web/tvOS targets. This is the missing "go get a fresh, real screen recording" half of a promo pipeline; our skill assumes footage already exists.
+**software-mansion/argent** (Apache-2.0) — an agentic simulator/emulator driver (record a flow once, replay it against a live device to (re)capture it), with a device-provider abstraction (`packages/device-providers`) that generalizes physical + virtual iOS/Android/web/tvOS targets. This is the "go get a fresh, real screen recording" half of a promo pipeline.
 
-**aariz51/promo-video-skill** (MIT) — the closest sibling skill: reverse-engineers a *reference* promo video's timing/motion language and rebuilds it around the user's product. Its `PhoneFrame.tsx` + `S6_DeviceOrbit.tsx` show a full 3D-ish orbiting device-ring scene (six real app screens circling a headline, camera push-in via `pushIn()`, spring text entrance) — a camera-move pattern our skill's scene library likely lacks.
+**aariz51/promo-video-skill** (MIT) — the closest sibling skill: reverse-engineers a *reference* promo video's timing/motion language and rebuilds it around the user's product. Its `PhoneFrame.tsx` + `S6_DeviceOrbit.tsx` show a full 3D-ish orbiting device-ring scene (six real app screens circling a headline, camera push-in via `pushIn()`, spring text entrance).
 
 **haidrrrry/claude-remotion-skill** (MIT) — general Remotion motion-graphics skill (captions, sound design, B-roll) with a small reusable animation-primitives file (`Motion.tsx`: `Entrance` spring fade+rise+scale, `WordReveal` word-by-word text reveal) — simple, copy-pasteable transition primitives.
 

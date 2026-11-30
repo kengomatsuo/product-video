@@ -4,6 +4,14 @@ When a film is cut to music, pick the track before the storyboard and build the 
 on its bars, because a storyboard cut against a track chosen later never lands; a film led
 by voice or silence sets its own grid.
 
+## Contents
+
+- [1. Pick and measure the track](#1-pick-and-measure-the-track)
+- [2. Build the timeline on bars](#2-build-the-timeline-on-bars)
+- [3. Effects](#3-effects)
+- [4. Master](#4-master)
+- [Voiceover from a text-to-speech product](#voiceover-from-a-text-to-speech-product)
+
 ## 1. Pick and measure the track
 
 The reel offers tracks that suit this film's mood, each with its measured bass share (the
@@ -14,35 +22,35 @@ with a spoken number before each track, and never pick the music alone.
 The pool is ranked against the reference films' own tracks, never against the storyboard's words: each candidate
 carries its closeness to the references (CLAP audio embeddings, both sides cut from their lifts), its voice share
 (AST's Singing, Speech and Rapping labels; CLAP's text test for a singer does not work) and the dynamics measure below,
-and the reel takes the closest. The owner's films carry a sung or spoken voice, as the reference films and the Cutling
-2.0 film do, so a brief that asks for an instrumental or "no lead vocal" never filters the pool to tracks without one.
+and the reel takes the closest. The user's films carry a sung or spoken voice, as the reference films do, so a brief
+that asks for an instrumental or "no lead vocal" does not filter the pool to tracks without one.
 
 No lyric is written for a product. Of fifteen Apple and Samsung product and system films heard in 2026-11, seven
 are a narrator over a released song or a bed, five have no words, and the three whose sung words carry the film use
 a released artist's song about something else (learning jazz in Apple's AirPods film) or a hook of a few words
 (17 words, 8 different, in Samsung's One UI 5 film). So a film that wants a voice licenses a real song whose mood
 and one phrase fit, or runs a beat with a few shouted syllables; words written to the brief are a jingle, and the
-owner hears it at once. Read the references' words before proposing any, and show the owner the words before a take
+user hears it at once. Read the references' words before proposing any, and show the user the words before a take
 is made.
 
 A track is also judged by how it breathes. The films worth copying dim and stop: measured with
 `<venv python> -I scripts/dyn.py <label>=<file> ...`, their sound sits 8 dB or more under its loud level for 14 to
 40 % of the film, dims five to twelve times a minute and holds pauses of 0.3 to 2 s, where a wall-of-sound track is
-quiet under 10 % of the time. Measure the owner's references before offering any track, and offer only tracks with
+quiet under 10 % of the time. Measure the user's references before offering any track, and offer only tracks with
 that shape. Generated songs came back full from end to end, and released, produced songs mostly have the shape
 already, so a film that wants a voice starts in a licensed library: Artlist plays signed out, filters by vocals and
 BPM, lists each song's stems and lyrics, and serves the waveform each row draws, which gives the same measures
 without the audio. Sound effects come from the same kind of library (recorded packs by sound houses), never
 generated.
 
-A track is reworked as a mix engineer would. Before touching it, find the passage the owner liked and solo the
-element he names in the stems, because the hook he hears may live in a stem a mute would take out. Stems are for
+A track is reworked as a mix engineer would. Before touching it, find the passage the user liked and solo the
+element they name in the stems, because the hook they hear may live in a stem a mute would take out. Stems are for
 balance moves (a stem out for a phrase, a level, a broad tone), made on phrase lines and few enough that a listener
 can say why each happened; the track's own break, pause and drop are kept as released. Look for an existing skill
 or repo before writing a mixer: `bitwize-music-studio/claude-ai-music-skills` (`mix-engineer`) for the method,
 Demucs for stems, Spotify's `pedalboard` for filters and reverb.
 
-Music comes from Mixkit, whose licence forbids registering its tracks with Content ID or any rights-management service; Pixabay tracks can be registered by their distributors and get claimed (research/audio-library.md).
+A free track comes from the libraries in `research/audio-library.md` ("Order of choice"): Mixkit first, whose licence forbids registering its tracks with Content ID or any rights-management service. Pixabay is out, because its tracks can be registered by their distributors and get claimed.
 
 With the optional `<library>` (see SKILL.md), `<library>/music-for-promos/README.md` lists
 what Apple, Samsung and app launch films use, and `<library>/audio/LIBRARY.md` lists
@@ -108,13 +116,13 @@ the word before it. Find the word, then measure the film.
 An effect is the recorded sound of the thing on screen (a card dealt for a page flying out,
 ice cracking for glass under a finger, a spacebar for a key landing), found and judged by
 description, because a stock whoosh, pop or impact reads as stock and you cannot hear either.
-`scripts/sfx/` does the listening (`zsh scripts/sfx/setup.sh` once; method and tests in
+`scripts/sfx/` does the listening (`bash scripts/sfx/setup.sh` once; method and tests in
 `undirect/docs/research/sfx-for-claude.md`):
 
 ```bash
 PY=~/.cache/audio-tools/venv/bin/python; K=<skill>/scripts/sfx
 $PY -I $K/mix.py bands <track> <start> <length>      # where the track is thin
-$PY -I $K/sfx.py batch moments.json --out picks      # or: sfx.py find "<description>" --query "<search words>" --out picks/<name>
+bash $K/cloud.sh moments.json picks                  # sfx.py batch in a cloud session, since a batch on the Mac took 9.5 GB; one sound: $PY -I $K/sfx.py find "<description>" --query "<search words>" --out picks/<name>
 $PY -I $K/mix.py cues.json                           # lays the picks under the track, prints how each sits
 ```
 
@@ -131,7 +139,7 @@ $PY -I $K/mix.py cues.json                           # lays the picks under the 
 4. Place each on the frame of its event (a tap on the touch, a landing on its peak) with
    `over`: 3 just heard, 6 plain, 9 an accent. `mix.py` keeps every cue under the music as a
    whole and flags the ones it finds BURIED: change the take, not the level. The models
-   describe and measure but do not judge taste, so the owner hears the film before it ships.
+   describe and measure but do not judge taste, so the user hears the film before it ships.
 
 ## 4. Master
 

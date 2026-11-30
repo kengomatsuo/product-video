@@ -197,7 +197,7 @@ Run it yourself against any other track dropped into `<library>/audio/files/`:
 
 ```bash
 cd <skill>/scripts
-bun beats.ts <refs>/audio/files/<file>.mp3
+bun beats.ts <library>/audio/files/<file>.mp3
 ```
 
 ### Known limitations

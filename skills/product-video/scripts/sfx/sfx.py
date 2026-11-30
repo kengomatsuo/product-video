@@ -5,7 +5,8 @@
         --query "glass shatter" --query "glass break" --out picks/shatter --caption 5
     $PY -I sfx.py describe some.wav other.mp3 --caption
     $PY -I sfx.py rank "a soft fingertip tap on glass" folder/*.wav
-    $PY -I sfx.py batch moments.json --out picks        # every moment of a film, models loaded once
+    $PY -I sfx.py batch moments.json --out picks        # every moment of a film, models loaded once; from a Mac that
+                                                        # other sessions share, run it as: bash cloud.sh moments.json picks
 
 `find` collects candidates whose licence allows a commercial film with no credit (Openverse: Freesound and Wikimedia
 sounds marked CC0 or public domain; Mixkit sound effects; any folder given with --dir), cuts each recording into its
@@ -31,7 +32,7 @@ How to read a row
   bands  share of energy under 150 Hz / 150 Hz-2 kHz / 2-6 kHz / over 6 kHz. Pick, among the clear matches, the take
          that lives where the film's track is thin (`mix.py bands <track>` prints that): it is then heard at a level
          far under the music. A take in a band the track fills has to be loud to be heard at all.
-The models are hints, the numbers are measurements, and neither is the owner's ear: send him the kept sounds.
+The models are hints, the numbers are measurements, and neither is the user's ear: send them the kept sounds.
 """
 import argparse, hashlib, html, json, os, re, subprocess, sys, urllib.parse, urllib.request
 import numpy as np

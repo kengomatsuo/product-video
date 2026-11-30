@@ -14,7 +14,7 @@
 Try in this order: plain HTML and CSS; then an `effects` array on the element itself
 (`Video`, `CanvasImage`, `Solid`) or on content wrapped in `HtmlInCanvas`;
 then a custom effect. Whether the effect belongs in the film is a motion decision
-(`../motion.md`): an effect on every action, never decoration.
+(`../motion.md`).
 
 ## The effects array
 

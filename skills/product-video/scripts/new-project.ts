@@ -79,4 +79,4 @@ if (install) Bun.spawnSync(['bun', 'install'], { cwd: out, stdout: 'inherit', st
 console.log(`\n${out}
 brand: accent ${brand.colors.accent?.hex ?? 'none'}, font ${family?.family ?? 'system'}, ${copied.length} captures, icon ${brand.iconFile ?? 'none'}
 notes: ${brand.notes.join('; ') || 'none'}
-next: rewrite src/storyboard.json, then bun run stills`);
+next: put the storyboard's beat table into src/storyboard.json (the starter beats are placeholders), then bun run stills`);

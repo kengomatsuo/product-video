@@ -1,9 +1,6 @@
-# Plan, propose, wireframe
+# Plan, send, wireframe
 
-The storyboard and then the wireframe go to the user as pictures and a clip as soon as
-they exist, and the build carries on; the work stops only for a pick that is the user's
-alone, such as music by ear. A change is cheapest here: a line in a table, a box moved in
-a still.
+A change is cheapest in these phases: a line in a table, a box moved in a still.
 
 ## Plan the storyboard
 
@@ -26,11 +23,11 @@ Start from the study notes, not from the scaffold's placeholder beats. Write
 |---|---|---|---|---|---|---|
 | 1 | 1-2 (0-3.9) | keyboard list, tap the app | phone rises from below, settles right | Stop retyping your address (4) | pad in, tap | `launch-videos/things-02.jpg` |
 
-   Each caption is timed against `research/timing.md`: words arrive at speaking pace and
-   the line holds at least as long as it takes to read twice. Each beat names the take it
+   Each caption is timed by the Pacing table in `motion.md`: words arrive at speaking pace
+   and the line holds long enough to read. Each beat names the take it
    needs recorded, so capture has a shot list.
 
-## Propose it
+## Send it
 
 Send the user the brief, the directions with a reference frame for each that takes from
 one, the chosen direction, and the beat table. Publish it as a page when the host has

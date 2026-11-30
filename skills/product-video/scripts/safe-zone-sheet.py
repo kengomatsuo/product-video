@@ -2,7 +2,7 @@
 #   ffmpeg -i film.mp4 -vf fps=1/4 frames/%02d.png
 #   uv run --with pillow python -I safe-zone-sheet.py sheet.png frames/*.png
 # Red: YouTube Shorts unsafe (Google's vertical overlay). Blue: TikTok In-Feed unsafe (TikTok's template). Green line: the box all
-# three platforms leave clear (references/formats.md, "Vertical safe zone"). Captions, buttons and the key action stay inside it.
+# three platforms leave clear (references/formats.md, "Vertical safe zone"). What must be read to follow the film sits inside it, by the designer's judgement.
 import sys
 from PIL import Image, ImageDraw
 out, frames = sys.argv[1], sys.argv[2:]

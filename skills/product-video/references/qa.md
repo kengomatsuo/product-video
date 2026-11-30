@@ -1,12 +1,12 @@
 # Checking a video
 
-Gates catch broken, not boring (product-launch-motion law 9). Run the tools, then look.
+The tools catch a broken film, not a boring one. Run them, then look.
 
 | Step | Command | What it proves |
 |---|---|---|
 | Stills | `bun tools/stills.ts [--preset x]` | each beat just after it settles and at its middle; one bundle, seconds per run |
 | Draft | `bun tools/render.ts --draft` | timing and pacing at half scale |
-| Final | `bun tools/render.ts [--preset x]` | the deliverable, motion blur on |
+| Final | `bash tools/master.sh <Comp> <version> [--appstore]` | the deliverable: ProRes, then grain-tuned H.264 with its audio mastered |
 | Check | `bun tools/check.ts [--preset x]` | size, fps, frame count, pixel format, App Store rules, a contact sheet, pops |
 
 Each row is a loop: run it, fix every problem it reports in the composition or the render
@@ -24,7 +24,7 @@ before calling it a false alarm.
   background and measure the content box per frame (3% margin, each cut placed on its own, a phone-width cut included).
 - The contact sheet `out/sheet.png` of the delivered file, not the source.
 - Any frame where a capture meets its frame: nothing of the UI cropped, no halo.
-- The first and last frame of every beat: nothing still arriving when it cuts (product-launch-motion law 7).
+- The first and last frame of every beat: nothing still arriving when it cuts.
 - Caption timing against the Pacing table in `motion.md`.
 - Every delivered file comes out of `tools/master.sh` and passes `tools/check.ts`. A
   hand-written master can pass Remotion's full-range `yuvj420p` through, and App Store
@@ -45,7 +45,7 @@ before calling it a false alarm.
 ## Sound
 
 - Loudness of the delivered file: -14 LUFS plus or minus 0.5 with true peak at most -1 dBTP
-  (product-launch-motion definition of done), or about -16 for a quiet build with one lift
+  or about -16 for a quiet build with one lift
   (`research/audio-library.md`, "Recommendation"); the hand-over states which. Measure with
   `ffmpeg -i out.mp4 -af loudnorm=print_format=summary -f null -`.
 - A sound effect must be measurably present in the delivered file, not only in the source.
@@ -65,7 +65,6 @@ The user watches on a phone, through the app's file card:
 - Send a phone copy under ~4 MB (720p, 30 fps, CRF 26, AAC 160k). A larger file can time
   out and never reach the phone; the master stays in `out/` for upload.
 - Music choices go as one audio reel (MP3; an `.m4a` does not play in the remote app), a spoken number before each 15-20 s sample
-  (`say -v Samantha "<n>. <title>"`), cut from the track's main section, never its intro.
-- Report the loudness and peak of the delivered file; you cannot hear it.
+  (`say -v Samantha "<n>. <title>"`), cut from the track's main section.
 
 The MP4, the project folder, what was checked, what was fixed, and what was not checked.

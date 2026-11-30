@@ -57,8 +57,9 @@ reject it.
 The upstream rule of thumb for a 1080-pixel-wide frame: keep key text at least 80 px from
 the sides and 100 px from the top and bottom; headline at least 84 px, supporting text at
 least 44 px; scale with the width. Decide what the viewer should notice first and build
-the frame around it. This is the floor for a plain frame. The App Store sizes and caption
-rules in `../formats.md` and `../copy.md` override it where they differ.
+the frame around it. This is the floor for a plain frame. The App Store sizes in
+`../formats.md` and the type sizes in `../explainer.md` ("Keep it clean") override it where
+they differ.
 
 ## Right-to-left text
 

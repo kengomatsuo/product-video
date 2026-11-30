@@ -42,10 +42,11 @@ files follow the docs. Features newer than the pin are marked with their version
 
 ## Left out on purpose
 
-- **Maps** (Mapbox, MapLibre, MapTiler, Cesium flyovers): a product film shows the app,
-  never a geographic scene. Fetch the Remotion docs if a map is ever wanted.
-- **Player, SaaS templates, Lambda, Vercel and container rendering**: films here render on
-  the Mac with `tools/render.ts`. If renders ever need to leave the machine, start at
+- **Maps** (Mapbox, MapLibre, MapTiler, Cesium flyovers): fetch the Remotion docs when a
+  film wants a geographic scene.
+- **Player, SaaS templates, Lambda, Vercel and container rendering**: films here render
+  with `tools/render.ts` and `tools/master.sh`, in a cloud session (`SKILL.md`, 7d). If a
+  film ever needs Remotion's own hosted rendering, start at
   `https://www.remotion.dev/docs/lambda.md`.
 - **Upgrading**: change every `remotion` and `@remotion/*` version in
   `template/package.json` to one value (they must match), run `bun install`, then

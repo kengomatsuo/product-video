@@ -274,7 +274,6 @@ Frame math: `frames = round(ms / 1000 * fps)`.
 
 | Token | Remotion config | Cites |
 |---|---|---|
-| `spring.uiDefault` | `{ mass: 1, stiffness: 100, damping: 10 }` | Apple's default `Spring` == Remotion's documented default; resolves to duration≈0.63s, bounce≈0.5 per Apple's own conversion — use only when a visibly bouncy pop is wanted |
 | `spring.smoothPop` | `{ mass: 1, stiffness: 157.9, damping: 17.6 }` | Apple's worked example for `Spring(duration:0.5, bounce:0.3)` — a 0.5s spring with bounce at the "noticeable but not exaggerated" ceiling WWDC23 recommends |
 
 ---

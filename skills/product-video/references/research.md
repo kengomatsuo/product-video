@@ -24,8 +24,7 @@ Two sets, both saved before any study starts. **On the topic**: the product's co
 and its category. **General**: the best work in any category, for craft that no
 competitor shows. Keep them in `<refs>`, a folder outside the repo (`<product>-promo/`
 beside the shared `<library>`, or any folder the user names), one folder per kind, each with a `notes.md` table: source URL,
-file, topic or general, what to take. Gather abundantly across the kinds below, because a
-film drawn from a few rivals comes out as their average:
+file, topic or general, what to take. Gather abundantly across the kinds below:
 
 | Kind | On the topic | General | How |
 |---|---|---|---|
@@ -54,15 +53,7 @@ guessed.
 - **Write the directions from what you saw.** Each says what it takes from a reference,
   by file, and what is its own.
 
-## 4. Captions
+## 4. Music is picked by the user, by ear
 
-Read the trusted lines for the same job (a hook, a feature, a payoff) in `headlines.json`
-and this product's `copy/lines.json` to hear what human launch copy sounds like, then
-write the line only this product could carry: a complete thought with its actor, a fact
-the screen proves. Then put it through `human-prose`. A caption that would fit any
-product fails.
-
-## 5. Music is picked by the user, by ear
-
-Make a sample reel: 15 to 20 s of each candidate, a spoken number before each, sent to
-the user's phone. The user picks. Never use a synthesized bed; synthesized drums sound cheap.
+The user picks from a sample reel (`audio.md` section 1; the reel's format is in `qa.md`,
+"Handing over"). A synthesized bed is left out of the reel, because synthesized drums sound cheap.

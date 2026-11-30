@@ -3,21 +3,20 @@
 ## Contents
 
 - Simulator takes
+- Mac takes
 - Warm up, then record
 - Checking a take
 - Showing sync without faking it
-- Build from HEAD, every take
+- The build being filmed
 - Repeatable flows
 - Demo data
 - Measuring
 
-A screenshot inside a moving frame still reads as a slideshow. A shot that claims what the
-product does today is a recording of the product doing it; where no recording exists the
-designer fills with motion graphics and the UI it imagines.
+A screenshot inside a moving frame still reads as a slideshow.
 
 | Platform | How | Script |
 |---|---|---|
-| iOS / iPadOS | Record the booted Simulator's screen with RocketSim at 60 fps, or `simctl` when RocketSim is missing or out of quota; drive the app with `rocketsim do` flows, goldie/argent, or by hand | lease the queue's simulator (`device-queue.ts lease iphone\|ipad`, export `DEVICE_QUEUE_TICKET`), `scripts/film-device.sh up iphone\|ipad` prints its UDID, then `scripts/capture-ios.sh <out.mp4> <seconds> <udid>`; release the lease after the last take |
+| iOS / iPadOS | Record the booted Simulator's screen with RocketSim at 60 fps, or `simctl` when RocketSim is missing or out of quota; drive the app with `rocketsim do` flows, goldie/argent, or by hand | lease the queue's simulator (`bun ~/.claude/scripts/device-queue/device-queue.ts lease iphone\|ipad --who <name>`, export `DEVICE_QUEUE_TICKET`), `scripts/film-device.sh up iphone\|ipad` prints its UDID, then `scripts/capture-ios.sh <out.mp4> <seconds> <udid>`; after the last take, `device-queue.ts release "$DEVICE_QUEUE_TICKET"` |
 | macOS app | Record the app's own window at Retina size | `scripts/capture-mac.sh "<App Name>" <out.mov> <seconds>` |
 | Web app | Open the app in a browser window at 1440 x 900, record that window | `capture-mac.sh "Google Chrome" ...` |
 
@@ -34,8 +33,9 @@ Playwright's own `recordVideo` writes compressed WebM (its types say it scales t
 
 ## Simulator takes
 
-- With more than one Simulator booted, `booted` records whichever it picks, possibly an
-  idle one. Pass the UDID as the third argument.
+- Record on the simulator the lease holds and pass its UDID as the third argument: the other
+  simulators belong to other sessions, and with more than one booted, `booted` records
+  whichever it picks, possibly an idle one.
 - `simctl recordVideo` writes variable frame rate, only when pixels change. Convert
   before editing: `ffmpeg -i take.mov -vf fps=60,format=yuv420p -c:v libx264 -crf 12 take.mp4`.
 - Start each take from the home screen: launching one app from another leaves a
@@ -59,6 +59,23 @@ Playwright's own `recordVideo` writes compressed WebM (its types say it scales t
   A sheet moves up when the keyboard shows; screenshot again before the next tap, or a
   tap outside the sheet dismisses it.
 
+## Mac takes
+
+- Script the take before asking anyone to perform it. Inside a browser page, use Playwright
+  with a synthetic cursor. For a real Safari window with an extension, WebDriver's windows are
+  isolated and marked, so post native clicks (needs Accessibility) and record with the cursor
+  left out.
+- A Safari take runs in full-screen Safari on its own desktop. `scripts/mac-click.swift` posts
+  a real click: hover 0.5 s first, set the click state to 1 or a toolbar button opens its
+  menu, and keep the pointer on the button about 2 s before moving it.
+- Before every scripted click, read the front window and tab title and stop unless it names
+  the take's page: a tab another process opens takes the click meant for the film, and a
+  sign-in or approval page acts on it.
+- Of several attempts at a pointer move, use the straightest. Better: record with
+  `scripts/capture-mac-clean.swift` (compile with `swiftc -parse-as-library`), which leaves
+  the cursor out and logs its path and clicks, then draw a smooth pointer that glides to each
+  logged click. Delete the output file first; AVAssetWriter will not overwrite.
+
 ## Warm up, then record
 
 The first time a view appears in a process (menus, sheets, the colour picker, Liquid
@@ -78,15 +95,13 @@ for is in the same take.
 - Taps land when the UI reacts, not when the tool call returns. Find each onset with
   `bun tools/onsets.ts take.mp4` (frames where motion starts after 0.3 s of stillness)
   and place the touch dot 2-3 frames before it.
-- Tool latency makes waits long (a menu open for 4 s). Cut them out with segments and
-  `rate`, on beats, instead of re-recording faster.
+- Tool latency makes waits long (a menu open for 4 s). Cut them out with segments, on
+  beats, instead of re-recording faster; the recording itself plays at 1x (`motion.md`,
+  "Pace of a recording").
 - Tool latency also stretches a flow. Record the flow's own length plus 50%, and check
   the last frame shows the result.
 - `simctl recordVideo` can stop writing frames mid-take. Check the take's duration and
   last frame before cutting; retake when it is short.
-- Check the facts of demo data before judging it: an IBAN is the number a person
-  receives payments at, so a "Bank Account / IBAN" snippet is receiving data, not a card
-  number.
 
 ## Showing sync without faking it
 
@@ -98,11 +113,12 @@ Simulator: read the new item from the iPhone Simulator's app-group plist, append
 notification with `simctl spawn <iPad> notifyutil -p <name>`, and record the grid as the
 card fades in. Use this for Simulator demo data only; a seeded launch re-seeds it.
 
-## Build from HEAD, every take
+## The build being filmed
 
-Rebuild and reinstall the app from the repository's current commit immediately before
-recording any take that shows its UI, and put the short hash in the take's file name. A
-build two changes old shows a look that no longer ships.
+A take shows the product as it ships now. Before the takes are recorded, build and install
+the app from the repository's current commit, or check an installed copy's version against
+the current release, open the screen being filmed, and put the short hash or version in
+each take's file name. A build two changes old shows a look that no longer ships.
 
 ## Repeatable flows
 

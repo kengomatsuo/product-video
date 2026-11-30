@@ -25,7 +25,7 @@ counts from 0. Cheap for a layout or colour check on a small edit. The pipeline'
 options are listed at `https://www.remotion.dev/docs/cli/render.md`. Used by the template:
 `--codec=h264`, `--crf`, `--video-bitrate`, `--audio-codec`, `--audio-bitrate`,
 `--enforce-audio-track`, `--x264-preset`, `--scale`, `--props`. The settings per
-destination are in `../formats.md`. Render only when the pipeline reaches that phase.
+destination are in `../formats.md`.
 
 WebGL (the 3D devices, shader effects, light leaks, `HtmlInCanvas`) needs
 `--gl=angle` or `Config.setChromiumOpenGlRenderer('angle')`, which the template sets.
@@ -60,5 +60,4 @@ composition can set defaults through `calculateMetadata` (`defaultCodec`,
 ## Elsewhere
 
 Lambda, Vercel Sandbox, Cloudflare and Docker rendering are not used here. If one is ever
-needed, read `https://www.remotion.dev/docs/compare-ssr.md` first, store credentials in
-`.env` and never paste secrets into chat.
+needed, read `https://www.remotion.dev/docs/compare-ssr.md` first.

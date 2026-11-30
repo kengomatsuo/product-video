@@ -44,10 +44,9 @@ import { Audio } from '@remotion/media';
 
 `Audio` from `@remotion/sfx` plays the Remotion-hosted clips, for example
 `https://remotion.media/whoosh.wav`, `whip.wav`, `mouse-click.wav`, `switch.wav`,
-`shutter-modern.wav`, `ding.wav`, `page-turn.wav`. The same list holds meme sounds
-that do not suit a product film. House effects, with licences, are in the shared audio
-library named in `SKILL.md`; use those so a film's sound comes from a file with a known
-licence.
+`shutter-modern.wav`, `ding.wav`, `page-turn.wav`, beside meme sounds. A film's effects
+are picked as `../audio.md` section 3 says instead, since a stock whoosh reads as stock
+and each kept sound comes from a file with a known licence.
 
 ## Audio-reactive visuals
 

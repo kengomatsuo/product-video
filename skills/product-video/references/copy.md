@@ -13,7 +13,7 @@ Send the user the full script before any voice is generated. When the user rewri
 
 ## Each language has its own script
 
-Compose each language from the meaning, in the register this product's buyers speak; a casual consumer film in Indonesian takes spoken forms and loanwords ("link", "pencet", "dicek") over dictionary forms ("tautan", "menekannya", "memeriksa"). A language may merge or drop a beat the other keeps: compare meaning per film, never clause per clause.
+Compose each language from the meaning (the `blind-translation` skill), in the register this product's buyers speak; a casual consumer film in Indonesian takes spoken forms and loanwords ("link", "pencet", "dicek") over dictionary forms ("tautan", "menekannya", "memeriksa"). A language may merge or drop a beat the other keeps: compare meaning per film, never clause per clause.
 
 ## Captions
 
@@ -27,8 +27,12 @@ A caption is a complete thought with its actor, readable in the time it holds, r
 
 ## What trusted human copy looks like
 
-`<library>/copy/README.md` holds the text read (OCR) from about
-490 reference frames, tiered by how far each source can be trusted as human-written.
+Before writing, read the trusted lines for the same job (a hook, a feature, a payoff) in
+`research/headlines.json` and the product's own `copy/lines.json`, to hear what human launch
+copy sounds like. A caption that would fit any product fails.
+
+`research/copy.md` (and `<library>/copy/README.md` when the library exists) holds the text read
+(OCR) from about 490 reference frames, tiered by how far each source can be trusted as human-written.
 
 | Measured on the trusted tier | Value |
 |---|---|
@@ -45,9 +49,5 @@ visuals only.
 - One caption per beat. A subline is optional and says a fact the screen
   cannot show.
 - Every claim is true of the product today and every number comes from a source you can
-  name (README, code, store listing). Write down the approved numbers first (product-launch-motion law 1).
+  name (README, code, store listing). Write down the approved numbers first.
 - The caption says what the screen proves. If the screen already says it, cut the caption.
-- No antithesis, no "No X. No Y.", no triads for rhythm, none of the inflated words in
-  `human-prose` Part 1.
-- Non-English cuts are written in the language from the screen, never translated from the
-  English caption (`blind-translation`).

@@ -1,6 +1,6 @@
 # A whole vertical film under each platform's player: every frame at 4 a second with that platform's unsafe zones, its
 # top and bottom shadow gradients and a stand-in for its buttons and caption composited on top, tiled into one sheet per
-# platform. A word or a pressed control that sits in a tinted, shaded or covered band on any tile fails the film.
+# platform. A reference the designer judges the frames by, not a gate (references/formats.md, "Vertical safe zone").
 #
 #   uv run --with pillow python -I platform-overlay-sheet.py <film.mp4> <out-prefix> [--fps 4] [--only tiktok,reels]
 #   -> <out-prefix>-tiktok.jpg, -reels.jpg, -shorts.jpg, -stories.jpg, and <out-prefix>-overlay-<platform>.png

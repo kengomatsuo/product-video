@@ -45,7 +45,7 @@ All rows: HF, except Overshoot: AP.
 | Entry, opacity, per-word lift and time, gap, curve | HF |
 | Subline | YT |
 | Reading time | pacing |
-| Headline length | `copy/README.md` |
+| Caption length | `references/copy.md` |
 
 ## Camera
 

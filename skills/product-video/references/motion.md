@@ -9,11 +9,13 @@
 - Camera
 - Cursor and touch (Mac, web and iOS)
 - Durations and curves when nothing above covers it
+- Pace of a recording
 
 These are film numbers. For motion inside the app being filmed (a toast, a sheet, a button press) the app's own code and the house `ui-patterns` skill (`buttons-and-motion.md`) set the timing; never retime real UI to fit the edit.
 
-Every number in the tables is implemented in `template/src/motion.ts`. Change the number there and
-here together. The sources of the numbers are in `research/motion-sources.md`.
+Every number in the tables is the template's default, implemented in `template/src/motion.ts`; a
+film that wants another motion character changes it there, in its own project. The sources of the
+numbers are in `research/motion-sources.md`.
 
 ## Continuity between beats
 
@@ -34,7 +36,7 @@ faces the camera.
 | Overlap | none: one side on screen per frame |
 | Direction | the template's default is one current (left); a change of direction is caused by something on screen |
 | Z moves | the sign of scale change matches across a cut: a push exit gets a push entry |
-| App Store previews | dissolves only, 0.33 s |
+| App Store previews | a 0.33 s dissolve by default, the transition Apple's guidance asks for (`formats.md`) |
 
 ## Inside a beat
 
@@ -45,7 +47,7 @@ faces the camera.
 | Exit | about 75% of its entry |
 | Total stagger | at most 500 ms |
 | Stillness before a payoff | 0.3 to 0.75 s (template: 450 ms before the CTA) |
-| Banned curves | bounce, elastic |
+| Curves the template leaves out | `Easing.bounce`, `Easing.elastic` |
 | Overshoot | spring bounce up to 0.3; Apple warns above 0.4 feels exaggerated |
 | Similar elements | one curve and duration for all of them |
 
@@ -95,11 +97,12 @@ fast. Record takes at a person's pace, and cut the tool's dead waits with segmen
 
 ## Camera
 
-**A scene that shows UI frames the screen at 1.6-2x the frame height, cropped, with the
-next tap's row at frame centre.** A whole phone in a 1080p frame puts UI text at ~1% of
-the frame and nobody can read it; launch films put body text at 4-5% of the frame. The
-worked example pans with `pan(tap, pose)` 70 frames before each tap and pulls back
-mid-spin with `arc` so the turn still reads. Whole devices are for the line-up only.
+**A scene that asks the viewer to read UI puts its body text at 4-5% of the frame, as
+launch films do.** A whole phone in a 1080p frame puts UI text at ~1% of the frame and
+nobody can read it; framing the screen at 1.6-2x the frame height, cropped, with the next
+tap's row at frame centre gets there. The worked example pans with `pan(tap, pose)` 70
+frames before each tap and pulls back mid-spin with `arc` so the turn still reads. A whole
+device suits a shot whose subject is the device, such as a line-up or an entrance.
 
 **Every camera move has a target the viewer can name and a size they can see.** A push
 toward a tap goes far enough to frame what is pressed (about 1.25x to 1.6x, centred on the
