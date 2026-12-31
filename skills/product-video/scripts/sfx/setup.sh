@@ -2,7 +2,7 @@
 # setup.sh   one-time install for sfx.py and mix.py, into ~/.cache/audio-tools (the folder the music tools use too).
 # Safe to run again: every step is skipped when its result is already there. About 7.6 GB of models, no account, no key.
 #   venv/                     Python 3.12 with torch, transformers, numpy (and mlx-audio on a Mac)
-# Off macOS (a cloud session, through cloud.sh) it installs CPU torch and skips mlx-audio and the Qwen caption model,
+# Off macOS (the PC or a cloud session, through cloud.sh) it installs CPU torch and skips mlx-audio and the Qwen caption model,
 # which run only on Apple silicon.
 #   models/clap-htsat-unfused LAION-CLAP, Apache-2.0, 0.6 GB: ranks a sound against words
 #   models/ast-audioset       AudioSet tagger, BSD-3-Clause, 0.35 GB: names what a second model hears

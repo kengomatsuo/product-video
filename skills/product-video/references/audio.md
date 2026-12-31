@@ -122,7 +122,7 @@ description, because a stock whoosh, pop or impact reads as stock and you cannot
 ```bash
 PY=~/.cache/audio-tools/venv/bin/python; K=<skill>/scripts/sfx
 $PY -I $K/mix.py bands <track> <start> <length>      # where the track is thin
-bash $K/cloud.sh moments.json picks                  # sfx.py batch in a cloud session, since a batch on the Mac took 9.5 GB; one sound: $PY -I $K/sfx.py find "<description>" --query "<search words>" --out picks/<name>
+bash $K/cloud.sh moments.json picks                  # sfx.py batch on the PC (add `cloud` for a cloud session), since a batch on the Mac took 9.5 GB; one sound: $PY -I $K/sfx.py find "<description>" --query "<search words>" --out picks/<name>
 $PY -I $K/mix.py cues.json                           # lays the picks under the track, prints how each sits
 ```
 
