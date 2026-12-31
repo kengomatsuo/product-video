@@ -1,6 +1,6 @@
 ---
 name: product-video
-description: "Makes promo films and App Store previews of your own app in Remotion, from real recordings and motion graphics, with a storyboard and checked renders. Use for launch videos, social cuts, site hero loops, store previews, demo reels and explainers."
+description: "Use for launch videos, social cuts, site hero loops, App Store previews, demo reels and explainers of your own app. Makes them in Remotion from real recordings and motion graphics, with a storyboard and checked renders."
 user-invocable: true
 ---
 
