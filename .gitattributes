@@ -1,0 +1,2 @@
+# One line end on every machine: Git for Windows otherwise checks text out with CRLF, and a reader that splits on \n keeps the \r.
+* text=auto eol=lf
